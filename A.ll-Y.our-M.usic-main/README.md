@@ -1,4 +1,4 @@
-# A.ll Your Music
+# AYM — All Your Music
 
 A lightweight, mobile-first music companion for exploring the feelings, memories, and meanings that songs can bring up. It runs as a static HTML/CSS/JavaScript app and can be opened in a browser or hosted inside an Android WebView.
 
