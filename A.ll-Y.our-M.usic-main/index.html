@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#11110f">
+    <meta name="description" content="A thoughtful space to explore how music meets you where you are.">
+    <link rel="icon" href="data:,">
+    <title>A.ll Your Music — Feel it all</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="wordmark" href="#" aria-label="A.ll Your Music home"><span class="mark">a.</span><span>A.ll <i>Your</i><br>Music</span></a>
+        <p class="nav-label">YOUR SPACE</p>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="discover"><span class="nav-icon">⌂</span> Today</button>
+          <button class="nav-item" data-view="explore"><span class="nav-icon">⌕</span> Explore</button>
+          <button class="nav-item" data-view="saved"><span class="nav-icon">♡</span> Your collection <span class="saved-count" id="saved-count">0</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note"><span class="note-spark">✳</span><p>A little space to feel<br>everything.</p></div>
+          <span class="sidebar-version">MADE FOR THE MOMENTS BETWEEN</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="mark">a.</span> A.ll Your Music</div>
+          <div class="topbar-right"><span class="privacy"><span></span> YOUR SPACE IS PRIVATE</span><button class="icon-button" id="add-track-button" aria-label="Add a song" title="Add a song">＋</button></div>
+        </header>
+
+        <section class="view active" id="discover-view" aria-labelledby="page-title">
+          <div class="intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A SOUNDTRACK FOR RIGHT NOW</p>
+            <h1 id="page-title">Whatever you’re feeling,<br><em>there’s a song for that.</em></h1>
+            <p class="intro-copy">A softer place to land, a new way to listen, or just a little reminder that you’re not alone in it.</p>
+          </div>
+
+          <section class="platform-section" aria-labelledby="platform-title">
+            <div class="section-heading"><div><p class="eyebrow">LISTEN YOUR WAY</p><h2 id="platform-title">Find a song on your favorite platform</h2></div><span class="platform-count"><strong id="platform-count">13</strong> PLATFORMS</span></div>
+            <label class="platform-search"><span aria-hidden="true">⌕</span><input id="platform-search-input" type="search" placeholder="Enter a song or artist" autocomplete="off" aria-describedby="platform-hint"></label>
+            <div class="platform-grid" id="platform-links" aria-label="Music platform search links"></div>
+            <p class="platform-hint" id="platform-hint" aria-live="polite">Type a song or artist to get search links for every platform.</p>
+          </section>
+
+          <section class="mood-section" aria-labelledby="mood-title">
+            <div class="section-heading"><div><p class="eyebrow">START WITH YOU</p><h2 id="mood-title">What do you need from music?</h2></div><span class="step-label">01 <span>/</span> 02</span></div>
+            <div class="mood-choices" id="mood-choices" role="group" aria-label="Choose what you need from music">
+              <button class="mood-chip selected" data-mood="any"><span>✳</span> Surprise me</button>
+              <button class="mood-chip" data-mood="calm"><span>◌</span> A little calm</button>
+              <button class="mood-chip" data-mood="seen"><span>♡</span> To feel understood</button>
+              <button class="mood-chip" data-mood="energy"><span>↗</span> A spark of energy</button>
+              <button class="mood-chip" data-mood="release"><span>⌁</span> To let it out</button>
+            </div>
+          </section>
+
+          <section class="recommendations" aria-labelledby="recommendations-title">
+            <div class="section-heading recommendation-heading"><div><p class="eyebrow" id="recommendation-kicker">A FEW PLACES TO BEGIN</p><h2 id="recommendations-title">Songs to sit with</h2></div><button class="text-button" id="see-all">See all <span>↗</span></button></div>
+            <div class="track-grid" id="track-grid"></div>
+            <div class="empty-state hidden" id="empty-state"><span>◌</span><h3>No songs found just yet.</h3><p>Try another search or add a song of your own.</p></div>
+          </section>
+          <footer class="care-note"><span>✳</span><p>Music can be a meaningful companion, but it isn’t a substitute for professional care. Take what resonates, leave what doesn’t.</p></footer>
+        </section>
+
+        <section class="view" id="explore-view" aria-labelledby="explore-title">
+          <div class="intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span> FOLLOW THE FEELING</p><h1 id="explore-title">Find your <em>next listen.</em></h1><p class="intro-copy">Search a song, artist, or the feeling you’re looking for.</p></div>
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Try “starting over” or “Fleetwood Mac”" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="filter-row"><span>EXPLORE BY FEELING</span><div id="explore-filters" class="filter-chips"></div></div>
+          <div class="track-grid explore-grid" id="explore-grid"></div>
+          <div class="empty-state hidden" id="explore-empty"><span>⌕</span><h3>Nothing came up for that.</h3><p>Try a different word or feeling.</p></div>
+        </section>
+
+        <section class="view" id="saved-view" aria-labelledby="saved-title">
+          <div class="intro compact-intro"><p class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE COLLECTION</p><h1 id="saved-title">Keep the songs<br><em>that stay with you.</em></h1><p class="intro-copy">A personal collection, saved only on this device.</p></div>
+          <div class="track-grid" id="saved-grid"></div>
+          <div class="empty-state" id="saved-empty"><span>♡</span><h3>Your collection starts here.</h3><p>Save a song that speaks to you and it’ll find a home here.</p><button class="secondary-button" data-go="discover">Find a song <span>↗</span></button></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" data-close-dialog aria-label="Close song details">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog class="add-dialog" id="add-dialog" aria-labelledby="add-title">
+      <button class="dialog-close" data-close-dialog aria-label="Close add song dialog">×</button>
+      <p class="eyebrow">MAKE IT YOURS</p><h2 id="add-title">Add a song to your space.</h2><p class="dialog-copy">A song that’s been on your mind? Save it here with a feeling to come back to.</p>
+      <form id="add-form">
+        <label>Song title<input name="title" maxlength="80" required placeholder="e.g. Landslide"></label>
+        <label>Artist<input name="artist" maxlength="80" required placeholder="e.g. Fleetwood Mac"></label>
+        <label>What does it bring up for you?
+          <select name="mood"><option value="calm">A little calm</option><option value="seen">Feeling understood</option><option value="energy">A spark of energy</option><option value="release">Letting it out</option><option value="any">Something else</option></select>
+        </label>
+        <label class="optional-label">A note to yourself <span>OPTIONAL</span><textarea name="note" maxlength="220" rows="3" placeholder="What would you like to remember about this song?"></textarea></label>
+        <button class="primary-button" type="submit">Save to my space <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <nav class="mobile-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="discover"><span>⌂</span>Today</button><button class="nav-item" data-view="explore"><span>⌕</span>Explore</button><button class="nav-item" data-view="saved"><span>♡</span>Saved</button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

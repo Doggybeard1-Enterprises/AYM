@@ -1,0 +1,39 @@
+import java.net.URI
+
+plugins {
+    id "com.android.application"
+}
+
+def homeUrl = providers.gradleProperty("homeUrl").orNull
+if (homeUrl == null || homeUrl.isBlank()) {
+    throw new GradleException("Pass the website address with -PhomeUrl=https://example.com/")
+}
+
+def parsedHomeUrl
+try {
+    parsedHomeUrl = URI.create(homeUrl)
+} catch (IllegalArgumentException exception) {
+    throw new GradleException("homeUrl must be a valid HTTPS URL", exception)
+}
+
+if (parsedHomeUrl.scheme != "https" || parsedHomeUrl.host == null || parsedHomeUrl.userInfo != null) {
+    throw new GradleException("homeUrl must use HTTPS and include a hostname without credentials")
+}
+
+android {
+    namespace "com.allyourmusic.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.allyourmusic.app"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "HOME_URL", groovy.json.JsonOutput.toJson(homeUrl)
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
